@@ -1,0 +1,304 @@
+:root {
+  --dr-navy: #1a2a3a;      /* Autoridad y seriedad */
+  --dr-gold: #c5a059;      /* Excelencia y prestigio */
+  --dr-gray-bg: #f4f7f6;   /* Fondo suave */
+  --dr-gray-light: #f8f9fa; /* Hover y detalles */
+  --dr-text: #2c3e50;      /* Texto principal */
+  --dr-border: #e0e0e0;    /* Líneas de división */
+  --white: #ffffff;
+}
+
+/* Contenedor Principal */
+.dr-container {
+  min-height: 100vh;
+  background-color: var(--dr-gray-bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+.dr-card {
+  background: var(--white);
+  width: 100%;
+  max-width: 400px;
+  border-radius: 4px; /* Bordes rectos para mayor formalidad */
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--dr-border);
+}
+
+/* Botón Regresar al Directorio */
+.dr-back-btn {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--white);
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+}
+
+.dr-back-btn:hover {
+  background: var(--white);
+  color: var(--dr-navy);
+}
+
+/* Header y Foto */
+.dr-header {
+  background: var(--dr-navy);
+  height: 160px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.dr-photo-container {
+  width: 140px;
+  height: 140px;
+  background: var(--white);
+  padding: 4px;
+  margin-bottom: -50px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.dr-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Contenido Principal */
+.dr-content {
+  padding: 70px 25px 30px;
+  text-align: center;
+}
+
+.dr-name {
+  font-size: 1.45rem;
+  color: var(--dr-navy);
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.dr-spec {
+  color: var(--dr-gold);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.dr-sub {
+  font-size: 0.8rem;
+  color: #7f8c8d;
+  margin-top: 5px;
+}
+
+/* Botones de Acción */
+.dr-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.dr-btn-main {
+  background: var(--dr-navy);
+  color: var(--white);
+  border: none;
+  padding: 14px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.dr-btn-main:hover {
+  background: #2c3e50;
+}
+
+.dr-btn-outline {
+  background: transparent;
+  border: 1px solid var(--dr-navy);
+  color: var(--dr-navy);
+  padding: 14px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.dr-divider {
+  height: 1px;
+  background: var(--dr-border);
+  margin: 20px auto;
+  width: 100%;
+}
+
+/* Sección de Servicios */
+.dr-services-section {
+  text-align: left;
+}
+
+.services-header-group {
+  margin-bottom: 20px;
+}
+
+.dr-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #bdc3c7;
+  margin-bottom: 8px;
+}
+
+.dr-instruction {
+  font-size: 0.7rem;
+  color: #95a5a6;
+  font-style: italic;
+}
+
+.plus-icon-inline {
+  color: var(--dr-gold);
+  font-weight: bold;
+}
+
+/* Lista de Servicios con Prefijo + */
+.dr-services-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.dr-service-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 14px 10px;
+  border-bottom: 1px solid #f9f9f9;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dr-service-item:hover {
+  background-color: var(--dr-gray-light);
+  padding-left: 18px;
+}
+
+/* Icono + como Prefijo */
+.service-icon-wrapper.prefix {
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--dr-border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.ortho-plus-icon {
+  width: 12px;
+  height: 12px;
+  fill: var(--dr-navy);
+  transition: all 0.3s ease;
+}
+
+.dr-service-item:hover .service-icon-wrapper.prefix {
+  background-color: var(--dr-navy);
+  border-color: var(--dr-navy);
+  transform: rotate(90deg);
+}
+
+.dr-service-item:hover .ortho-plus-icon {
+  fill: var(--dr-gold);
+}
+
+.service-title-text {
+  font-size: 0.9rem;
+  color: var(--dr-text);
+  font-weight: 500;
+}
+
+/* Modal Estilo Consultorio Privado */
+.dr-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 42, 58, 0.9);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.dr-modal-box {
+  background: var(--white);
+  padding: 40px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  border-radius: 4px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+.dr-modal-breadcrumb {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #bdc3c7;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.dr-modal-breadcrumb span {
+  color: var(--dr-gold);
+}
+
+.dr-btn-wa-modal {
+  background: #1a2a3a;
+  color: var(--white);
+  border: none;
+  width: 100%;
+  padding: 16px;
+  margin-top: 25px;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.dr-btn-close {
+  background: none;
+  border: none;
+  margin-top: 15px;
+  color: #95a5a6;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+/* Footer */
+.dr-footer {
+  text-align: center;
+  padding: 0 25px;
+  font-size: 0.75rem;
+  color: #95a5a6;
+}
+
+.dr-email {
+  color: var(--dr-navy);
+  font-weight: 500;
+  margin-top: 5px;
+}

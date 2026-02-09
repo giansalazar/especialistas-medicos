@@ -1,0 +1,359 @@
+:root {
+  --health-blue: #2a5a8a;
+  --health-light: #eef5ff;
+  --health-accent: #00cba9;
+  --text-main: #34495e;
+  --white: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.app-wrapper {
+  min-height: 100vh;
+  background-color: #f4f7f6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.main-card {
+  background: var(--white);
+  width: 100%;
+  max-width: 450px;
+  border-radius: 24px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Header & Profile */
+.header-bg {
+  background: linear-gradient(135deg, var(--health-blue), #1e3c5a);
+  height: 120px;
+}
+
+.profile-wrapper {
+  margin-top: -60px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.profile-img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 5px solid var(--white);
+  object-fit: cover;
+  background: #eee;
+}
+
+.online-badge {
+  position: absolute;
+  bottom: 10px;
+  right: calc(50% - 50px);
+  width: 18px;
+  height: 18px;
+  background: var(--health-accent);
+  border: 3px solid var(--white);
+  border-radius: 50%;
+}
+
+/* Info */
+.profile-info {
+  text-align: center;
+  padding: 20px;
+}
+
+.name-title {
+  font-size: 1.6rem;
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.badge-specialty {
+  display: inline-block;
+  background: var(--health-light);
+  color: var(--health-blue);
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 10px 0;
+}
+
+.location-text {
+  font-size: 0.9rem;
+  color: #7f8c8d;
+}
+
+/* Buttons */
+.action-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 0 20px;
+}
+
+.btn-primary, .btn-secondary {
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-primary { background: var(--health-blue); color: white; }
+.btn-secondary { background: var(--health-light); color: var(--health-blue); }
+
+/* Services Grid */
+.services-section {
+  padding: 20px;
+}
+
+.section-label {
+  font-size: 0.9rem;
+  color: #95a5a6;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.service-card {
+  background: #f8fbff;
+  border: 1px solid #e1e9f0;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  text-align: left;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.service-icon { color: var(--health-accent); font-weight: bold; }
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: flex-end; /* Efecto hoja que sube en móvil */
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.modal-sheet {
+  background: white;
+  width: 100%;
+  max-width: 500px;
+  padding: 30px;
+  border-radius: 30px 30px 0 0;
+  text-align: center;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.handle {
+  width: 40px;
+  height: 5px;
+  background: #ccc;
+  border-radius: 10px;
+  margin: -15px auto 20px;
+}
+
+.btn-whatsapp-modal {
+  background: #25d366;
+  color: white;
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+.btn-close-flat {
+  background: none;
+  border: none;
+  margin-top: 15px;
+  color: #95a5a6;
+  cursor: pointer;
+}
+
+/* Footer */
+.contact-footer {
+  background: #fdfdfd;
+  padding: 20px;
+  border-top: 1px solid #eee;
+  font-size: 0.85rem;
+  color: #7f8c8d;
+  text-align: center;
+}
+
+/* Botón Regresar */
+.back-to-home {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  z-index: 10;
+  backdrop-filter: blur(5px);
+  transition: 0.3s;
+}
+
+.back-to-home:hover {
+  background: white;
+  color: var(--health-blue);
+}
+
+/* Nueva lista de servicios estilo Directorio */
+.services-list-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.service-item-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid #f0f4f4;
+  padding: 12px 8px;
+  width: 100%;
+  cursor: pointer;
+  transition: 0.3s;
+  text-align: left;
+}
+
+.service-item-row:hover {
+  background: #f0f9f8;
+  padding-left: 15px;
+}
+
+.service-prefix-icon {
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--health-blue);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.3s;
+}
+
+.plus-svg {
+  width: 12px;
+  height: 12px;
+  fill: var(--health-blue);
+}
+
+.service-item-row:hover .service-prefix-icon {
+  background: var(--health-blue);
+  transform: rotate(90deg);
+}
+
+.service-item-row:hover .plus-svg {
+  fill: white;
+}
+
+.instruction-text {
+  font-size: 0.75rem;
+  color: #95a5a6;
+  margin-bottom: 10px;
+}
+
+.plus-symbol {
+  color: var(--health-blue);
+  font-weight: bold;
+}
+
+/* Contexto en Modal */
+.modal-context-path {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  color: #bdc3c7;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.modal-context-path span {
+  color: var(--health-accent);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Dos columnas */
+  gap: 10px;
+}
+
+.service-card-tag {
+  background: #f8fbff;
+  border: 1px solid #e1e9f0;
+  padding: 12px 10px;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  text-align: left;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  line-height: 1.2;
+  transition: all 0.2s ease;
+}
+
+.service-card-tag:hover {
+  background: var(--health-light);
+  border-color: var(--health-blue);
+  transform: translateY(-2px);
+}
+
+.service-icon-plus {
+  color: var(--health-accent);
+  font-weight: bold;
+}
+
+/* Botón Regresar (mantiene el estilo de Carolina) */
+.back-to-home {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  z-index: 10;
+  backdrop-filter: blur(5px);
+}

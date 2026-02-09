@@ -1,193 +1,247 @@
 :root {
-  --primary-color: #00796b; /* Un verde azulado formal */
-  --accent-color: #00acc1;
-  --text-dark: #2c3e50;
-  --bg-gradient: linear-gradient(135deg, #e0f2f1 0%, #b2dfdb 100%);
+  --bg-main: #fcfcfd;
+  --card-border: rgba(0, 0, 0, 0.06);
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --accent-blue: #1e3c5a;
 }
 
-.container {
+.catalog-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 100px 40px;
+  background-color: var(--bg-main);
   min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: var(--bg-gradient);
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.card {
-  background: white;
-  width: 320px;
-  border-radius: 20px;
-  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-  overflow: hidden;
-  text-align: center;
-  transition: transform 0.3s ease;
+.catalog-header {
+  text-align: left; /* Alineación moderna a la izquierda */
+  margin-bottom: 80px;
+  border-left: 4px solid var(--accent-blue);
+  padding-left: 30px;
 }
 
-.card:hover {
-  transform: translateY(-10px);
+.catalog-header h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  letter-spacing: -2px;
+  color: var(--text-primary);
+  line-height: 1;
 }
 
-.card-header {
-  background: var(--primary-color);
-  height: 100px;
-  position: relative;
-  display: flex;
-  justify-content: center;
-}
-
-.profile-img {
-  width: 100px;
-  height: 100px;
-  background: white;
-  border-radius: 50%;
-  position: absolute;
-  bottom: -50px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 50px;
-  border: 4px solid white;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-}
-
-.card-body {
-  margin-top: 60px;
-  padding: 20px;
-}
-
-.name {
-  font-size: 1.5rem;
-  color: var(--text-dark);
-  margin-bottom: 5px;
-}
-
-.specialty {
-  color: var(--primary-color);
-  font-weight: 600;
-  font-size: 0.9rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.divider {
-  height: 2px;
-  background: #f0f0f0;
-  margin: 20px auto;
-  width: 80%;
-}
-
-.info-section {
-  text-align: left;
-  padding: 0 10px;
-}
-
-.info-item {
-  display: flex;
-  align-items: center;
-  margin-bottom: 12px;
-  color: #555;
-  font-size: 0.9rem;
-}
-
-.icon {
-  margin-right: 15px;
+.catalog-header p {
   font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin-top: 10px;
 }
 
-.card-footer {
-  padding: 20px;
-  background: #fafafa;
+/* Grid Moderno: Más espacio entre elementos */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 40px;
 }
 
-.btn-contact {
-  background: var(--primary-color);
-  color: white;
-  border: none;
-  padding: 12px 25px;
-  border-radius: 25px;
-  font-weight: bold;
-  cursor: pointer;
-  width: 100%;
-  transition: background 0.3s ease;
+/* La Card: Sin Hover, estática y elegante */
+.mini-card {
+  background: white;
+  border: 1px solid var(--card-border);
+  border-radius: 0; /* Bordes rectos para un look más arquitectónico */
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 180px 1fr; /* Diseño horizontal moderno */
+  gap: 24px;
+  align-items: center;
 }
 
-.btn-contact:hover {
-  background: var(--accent-color);
+.mini-img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 4px; /* Un radio muy pequeño */
+  filter: saturate(0.8); /* Look editorial */
 }
 
-.floating-actions {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
+.mini-info {
+  text-align: left;
   display: flex;
   flex-direction: column;
-  gap: 15px;
-}
-
-.fab {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  display: flex;
   justify-content: center;
-  align-items: center;
-  text-decoration: none;
-  font-size: 20px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-  transition: transform 0.2s;
 }
 
-.fab:active {
-  transform: scale(0.9);
+.mini-type {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  margin-bottom: 8px;
 }
 
-.call { background-color: var(--primary-color); color: white; }
-.whatsapp { background-color: #25d366; color: white; }
-
-.profile-img-container {
-  width: 110px;
-  height: 110px;
-  background: white;
-  border-radius: 50%;
-  position: absolute;
-  bottom: -55px;
-  border: 4px solid white;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-  overflow: hidden; /* Esto hace que la imagen sea circular */
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.mini-info h3 {
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  font-weight: 600;
+  margin-bottom: 4px;
 }
 
-.profile-img-file {
-  width: 100%;
-  height: 100%;
-  object-fit: cover; /* Mantiene la proporción de la foto */
+.mini-info p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: 20px;
 }
 
-/* Sección de servicios */
-.services-container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin: 15px 0;
-  padding: 0 10px;
-}
-
-.service-tag {
-  background: #f0f7f7;
-  color: #00796b;
-  border: 1px solid #b2dfdb;
-  padding: 4px 12px;
-  border-radius: 15px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  transition: all 0.3s ease;
-}
-
-.service-tag:hover {
-  background: #00796b;
+/* Solo los botones tienen interactividad */
+.btn-view {
+  background: var(--text-primary);
   color: white;
+  border: none;
+  padding: 12px 24px;
+  font-weight: 500;
+  font-size: 0.85rem;
+  width: fit-content;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-view:hover {
+  background: var(--accent-blue);
+  padding-right: 30px; /* Expansión sutil */
+}
+
+/* Animación de carga sutil para el contenedor */
+.catalog-grid {
+  animation: slideInUp 0.8s ease-out;
+}
+
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ... (Mantén tus :root y estilos generales de la respuesta anterior) ... */
+
+.catalog-grid {
+  display: grid;
+  /* Cambiamos a 1fr para que en móviles sea una sola columna por defecto */
+  grid-template-columns: 1fr; 
+  gap: 30px;
+}
+
+/* Tablet y Escritorio: Aquí activamos las dos columnas y el diseño horizontal */
+@media (min-width: 768px) {
+  .catalog-grid {
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    gap: 40px;
+  }
+
+  .mini-card {
+    grid-template-columns: 200px 1fr; /* Imagen más grande en escritorio */
+    text-align: left;
+    padding: 30px;
+  }
+
+  .mini-img {
+    width: 200px;
+    height: 200px;
+  }
+}
+
+/* Diseño base de la Card (Mobile First) */
+.mini-card {
+  background: white;
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr; /* Una columna en móvil */
+  gap: 20px;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.mini-img {
+  width: 100%; /* Ocupa todo el ancho en móvil */
+  height: 250px; /* Altura fija para impacto visual */
+  object-fit: cover;
+  border-radius: 2px;
+  filter: saturate(0.8);
+}
+
+.mini-info {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Ajustes de Tipografía Responsiva */
+@media (max-width: 600px) {
+  .catalog-header {
+    padding-left: 20px;
+    margin-bottom: 50px;
+  }
+
+  .catalog-header h1 {
+    font-size: 2.2rem; /* Tamaño más cómodo para celular */
+  }
+
+  .mini-info h3 {
+    font-size: 1.3rem;
+  }
+  
+  .btn-view {
+    width: 100%; /* Botón de ancho completo en móvil para mejor "tappability" */
+    justify-content: center;
+  }
+}
+
+/* Solo los botones tienen interactividad clara */
+.btn-view {
+  background: var(--text-primary);
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto; /* Empuja el botón al final */
+}
+
+.btn-view:hover {
+  background: var(--accent-blue);
+}
+
+@media (min-width: 1024px) {
+  .catalog-grid {
+    /* Ajustado para que en pantallas grandes se vean 2 por fila cómodamente */
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 30px;
+  }
+}
+
+.mini-card {
+  /* Manteniendo el diseño editorial horizontal */
+  background: white;
+  border: 1px solid var(--card-border);
+  display: grid;
+  grid-template-columns: 1fr; /* Móvil */
+  gap: 20px;
+  padding: 24px;
+}
+
+@media (min-width: 768px) {
+  .mini-card {
+    grid-template-columns: 160px 1fr; /* Desktop */
+    align-items: center;
+  }
+  
+  .mini-img {
+    width: 160px;
+    height: 160px;
+  }
 }
